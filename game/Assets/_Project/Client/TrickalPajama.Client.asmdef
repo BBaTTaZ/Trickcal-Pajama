@@ -1,0 +1,17 @@
+{
+    "name": "TrickalPajama.Client",
+    "rootNamespace": "TrickalPajama.Client",
+    "references": [
+        "TrickalPajama.Core",
+        "TrickalPajama.Protocol"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
