@@ -26,13 +26,14 @@ game/Assets/_Project/
 ├── Core/       # Unity에 의존하지 않는 게임 규칙
 ├── Protocol/   # 클라이언트·서버 메시지 계약
 ├── Client/     # 입력, 카메라, UI와 화면 표현
+├── Server/     # NGO 기반 Unity Dedicated Server
 ├── Content/    # 프리팹, 재질, 오디오와 설정 에셋
 ├── Scenes/     # 실행 및 검증 씬
 ├── Tests/      # EditMode·PlayMode 테스트
 └── Editor/     # Unity Editor 전용 도구
 ```
 
-서버 실행 구조는 아직 결정하지 않았습니다. Unity Dedicated Server와 별도 .NET 서버 중 하나를 확정한 뒤 서버 프로젝트 경계를 추가합니다.
+실시간 매치는 Netcode for GameObjects(NGO) 기반 Unity Dedicated Server가 담당합니다. 계정·인벤토리 등의 메타 백엔드는 이후 별도 ASP.NET Core 서비스로 분리하며, 공통 게임 규칙은 Unity에 의존하지 않는 `TrickalPajama.Core`에 둡니다.
 
 ## 문서
 
