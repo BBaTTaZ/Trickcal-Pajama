@@ -1,0 +1,51 @@
+name: 태스크 이슈
+description: 구현 또는 검증 작업을 등록합니다.
+title: "[TASK] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목표
+      description: 이 태스크로 달성할 결과를 적어주세요.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 담당 영역
+      options:
+        - Client
+        - Server
+        - Common
+        - Docs / Ops
+    validations:
+      required: true
+
+  - type: textarea
+    id: condition
+    attributes:
+      label: 완료 조건
+      value: |
+        - [ ] 완료 조건 1
+        - [ ] 완료 조건 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: 검증 방법
+      description: 실행 환경과 확인할 로그·빌드·테스트를 적어주세요.
+      value: |
+        - OS:
+        - Unity 버전:
+        - 검증 명령 또는 절차:
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 참고 자료
+      description: 관련 Notion 문서, PR, 스크린샷 또는 로그를 연결해주세요.
