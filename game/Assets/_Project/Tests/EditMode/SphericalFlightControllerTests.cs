@@ -48,5 +48,38 @@ namespace TrickalPajama.Client.Tests
                 Object.DestroyImmediate(planet);
             }
         }
+
+        [Test]
+        public void ApplyLook_PreservesRadialUpAndClampsPitch()
+        {
+            var player = new GameObject("PlayerRoot");
+            var pivot = new GameObject("CameraPivot");
+
+            try
+            {
+                player.SetActive(false);
+                pivot.transform.SetParent(player.transform, false);
+                player.transform.rotation = Quaternion.FromToRotation(Vector3.up, Vector3.right);
+                var controller = player.AddComponent<FirstPersonCameraController>();
+                var serializedController = new SerializedObject(controller);
+
+                serializedController.FindProperty("cameraPivot").objectReferenceValue = pivot.transform;
+                serializedController.FindProperty("lookSensitivity").floatValue = 1f;
+                serializedController.FindProperty("maxPitch").floatValue = 85f;
+                serializedController.ApplyModifiedPropertiesWithoutUndo();
+
+                var radialUp = player.transform.up;
+                controller.ApplyLook(new Vector2(90f, 1000f));
+
+                Assert.That(Vector3.Dot(player.transform.up, radialUp), Is.GreaterThan(0.9999f));
+                Assert.That(
+                    Quaternion.Angle(pivot.transform.localRotation, Quaternion.Euler(-85f, 0f, 0f)),
+                    Is.LessThan(0.0001f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(player);
+            }
+        }
     }
 }
