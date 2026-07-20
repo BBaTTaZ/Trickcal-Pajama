@@ -3,6 +3,7 @@
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
+[Bb]in/
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
 [Bb]uild/
@@ -15,3 +16,6 @@
 *.sln
 *.slnx
 *.user
+# Unity 자동생성 csproj/slnx은 무시하되, 손으로 만든 .NET 서버 프로젝트는 추적
+!/server/**/*.csproj
+!/server/Game.slnx
