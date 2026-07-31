@@ -3,7 +3,8 @@
     "rootNamespace": "TrickalPajama.Client",
     "references": [
         "TrickalPajama.Core",
-        "TrickalPajama.Protocol"
+        "TrickalPajama.Protocol",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
