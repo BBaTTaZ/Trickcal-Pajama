@@ -1,11 +1,12 @@
 ﻿using Xunit;
 using System.Numerics;
+using Game.Core;
 namespace Game.Core.Tests;
 
 public class ProjectileTests
 {
     [Fact]
-    public void ProjectileTest()
+    public void OriginProjectileTest()
     {
         // Arrange  : 투사체를 만든다.
         Projectile arrow = new Projectile(new Vector2(0, 0), new Vector2(10, 0));
@@ -13,5 +14,13 @@ public class ProjectileTests
         arrow.Tick(0.5f);
         // Assert   : 위치가 (5, 0)인지 확인한다.
         Assert.Equal(new Vector2(5, 0), arrow.Position);
+    }
+
+    [Fact]
+    public void OffProjectileTest()
+    {
+        Projectile arrow = new Projectile(new Vector2(3, 2), new Vector2(10, 0));
+        arrow.Tick(0.5f);
+        Assert.Equal(new Vector2(8, 2), arrow.Position);
     }
 }
