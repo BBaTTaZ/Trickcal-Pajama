@@ -1,16 +1,15 @@
-﻿namespace Game.Core
+﻿using System.Numerics;
+
+namespace Game.Core;
+
+public static class CollisionRules
 {
-    public static class CollisionRules
+    public static bool Overlaps(Circle a, Circle b)
     {
-        public static bool Overlaps(Circle a, Circle b)
-        {
-            float dx = b.Position.X - a.Position.X;
-            float dy = b.Position.Y - a.Position.Y;
+        float rSum = a.Radius + b.Radius;
+        float dSquare = Vector2.DistanceSquared(a.Position, b.Position);
+        float rSquare = rSum*rSum;
 
-            float dSquare = dx*dx + dy*dy;
-            float rSquare = (a.Radius + b.Radius) * (a.Radius + b.Radius);
-
-            return (dSquare <= rSquare);
-        }
+        return (dSquare <= rSquare);
     }
 }

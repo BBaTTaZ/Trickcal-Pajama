@@ -1,21 +1,20 @@
 ﻿using System.Numerics;
 
-namespace Game.Core
+namespace Game.Core;
+
+public class Projectile
 {
-    public class Projectile
+    public Vector2 Position { get; private set; }
+    private Vector2 _velocity;
+
+    public Projectile(Vector2 position, Vector2 velocity)
     {
-        public Vector2 Position { get; private set; }
-        private Vector2 _velocity;
+        Position = position;
+        _velocity = velocity;
+    }
 
-        public Projectile(Vector2 position, Vector2 velocity)
-        {
-            Position = position;
-            _velocity = velocity;
-        }
-
-        public void Tick(float dt)
-        {
-            Position += _velocity * dt;
-        }
+    public void Tick(float dt)
+    {
+        Position += _velocity * dt;
     }
 }
