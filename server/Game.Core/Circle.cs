@@ -1,16 +1,17 @@
 ﻿using System.Numerics;
 
-namespace Game.Core;
-
-public class Circle
+namespace Game.Core
 {
-    public Vector2 Position { get; private set; }
-    public float Radius { get; private set; }
-    
-    public Circle(Vector2 position, float radius)
+    public readonly struct Circle
     {
-        Position = position;
-        Radius = radius;
-    }
+        public Vector2 Position { get; }
+        public float Radius { get; }
     
+        public Circle(Vector2 position, float radius)
+        {
+            Position = position;
+            Radius = radius;
+        }
+    
+    }
 }
