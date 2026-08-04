@@ -6,7 +6,7 @@ namespace Game.Core.Tests;
 public class CollisionRulesTests
 {
     [Fact]
-    public void OverlapCollisionTest()
+    public void Circle_Overlap_Collision()
     {
         Circle player1 = new Circle(new Vector2(1, 1), 3);
         Circle player2 = new Circle(new Vector2(4, 5), 3);
@@ -15,7 +15,7 @@ public class CollisionRulesTests
     }
 
     [Fact]
-    public void NotCollisionTest()
+    public void Circle_Non_Collision()
     {
         Circle player1 = new Circle(new Vector2(1, 1), 3);
         Circle dream = new Circle(new Vector2(4, 5), 1);
@@ -24,7 +24,7 @@ public class CollisionRulesTests
     }
 
     [Fact]
-    public void BoundaryCollisionTest()
+    public void Circle_Boundary_Collision()
     {
         Circle home = new Circle(new Vector2(1, 1), 4);
         Circle dream = new Circle(new Vector2(4, 5), 1);

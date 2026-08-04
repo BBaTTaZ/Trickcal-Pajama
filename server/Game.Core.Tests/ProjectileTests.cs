@@ -6,7 +6,7 @@ namespace Game.Core.Tests;
 public class ProjectileTests
 {
     [Fact]
-    public void OriginProjectileTest()
+    public void Tick_FromOrigin_MovesByVelocityTimesDt()
     {
         // Arrange  : 투사체를 만든다.
         Projectile arrow = new Projectile(new Vector2(0, 0), new Vector2(10, 0));
@@ -17,7 +17,7 @@ public class ProjectileTests
     }
 
     [Fact]
-    public void OffProjectileTest()
+    public void Tick_FromNonOrigin_MovesByVelocityTimesDt()
     {
         Projectile arrow = new Projectile(new Vector2(3, 2), new Vector2(10, 0));
         arrow.Tick(0.5f);
