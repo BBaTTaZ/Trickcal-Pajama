@@ -1,4 +1,4 @@
-﻿using Xunit;
+using Xunit;
 using System.Numerics;
 using Game.Core;
 namespace Game.Core.Tests;
