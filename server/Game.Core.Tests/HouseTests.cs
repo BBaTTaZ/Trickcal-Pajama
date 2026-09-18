@@ -80,4 +80,21 @@ public class HouseTests
         // Assert — 상태가 expected가 맞는지 확인
         Assert.Equal(expected, house.State);
     }
+
+    // OnTick 메서드 임계값 미달(BelowThreshold) 동작 테스트
+    [Theory]
+    [InlineData(HouseState.FallingAsleep, House.FallAsleepDuration/2, HouseState.FallingAsleep)]
+    [InlineData(HouseState.Sleeping, House.SleepingDuration/2, HouseState.Sleeping)]
+    [InlineData(HouseState.WakingUp, House.WakingUpDuration/2, HouseState.WakingUp)]
+    public void OnTick_BelowThreshold_TransitionsAsExpected(HouseState initial, float threshold, HouseState expected)
+    {
+        // Arrange — initial 상태의 집 준비
+        House house = HouseIn(initial);
+
+        // Act — 각 initial의 dt 임계값 미달
+        house.OnTick(threshold);
+
+        // Assert — 상태가 expected가 맞는지 확인
+        Assert.Equal(expected, house.State);
+    }
 }
