@@ -97,4 +97,21 @@ public class HouseTests
         // Assert — 상태가 expected가 맞는지 확인
         Assert.Equal(expected, house.State);
     }
+
+    // house의 state가 순환한 객체의 무결성 테스트
+    [Fact]
+    public void OnTick_Initialization_NoPrematureTransition()
+    {
+        // Arrange — WakingUp으로 생성한 집을 OnTick으로 Awake 변환
+        House house = HouseIn(HouseState.WakingUp);
+        // 일부로 임계치보다 높은 dt값 부여
+        house.OnTick(House.WakingUpDuration+10);
+
+        // Act — OnSelected -> OnTick(0)으로 상태 변환
+        house.OnSelected();
+        house.OnTick(0);
+
+        // Assert — 상태가 FallingAsleep에서 변하는지 확인
+        Assert.Equal(HouseState.FallingAsleep, house.State);
+    }
 }
